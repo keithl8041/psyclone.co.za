@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keith Lawrence | AI context engineer</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{site}}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain text version">
+<link rel="author" href="/humans.txt">
+<link rel="me" href="{{linkedin}}">
+<link rel="me" href="{{github}}">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:title" content="Keith Lawrence | AI context engineer">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{site}}/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keith Lawrence, AI context engineer, beside a cyclone of code symbols">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{{jsonld}}</script>
+<script type="application/json" id="data">{{data}}</script>
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="bar" id="bar">
+  <span class="bar-name">psyclone</span>
+  <span class="meter" aria-hidden="true"><i id="meter-fill"></i></span>
+  <span class="meter-text js" id="meter-text" title="Estimated from this page's text: characters / 4">context ~0 / ~{{total}} tokens</span>
+  <span class="tools js">
+    <button type="button" id="btn-compact" aria-pressed="false">/compact</button>
+    <button type="button" id="btn-tokens" aria-pressed="false">tokens</button>
+    <button type="button" id="btn-theme">theme: <span id="theme-name">dark</span></button>
+    <button type="button" id="btn-scan" aria-pressed="false">scanlines</button>
+  </span>
+</div>
+<header class="hero">
+  <canvas id="cyclone" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="prompt"><span class="typed">$ cat keith/*.md &gt;&gt; context</span></p>
+    <h1>{{name}}</h1>
+    <p class="role">{{role}}</p>
+    <p class="intro">{{intro}}</p>
+    <p class="links">
+      <a href="{{linkedin}}" rel="me">LinkedIn</a>
+      <a href="{{github}}" rel="me">GitHub</a>
+    </p>
+    <p class="hint js">Press <kbd>/</kbd> for a shell. Or just scroll.</p>
+  </div>
+</header>
+<main id="projects" tabindex="-1">
+<p class="note" id="token-note" hidden>Token view is an illustration, not a real tokeniser.</p>
+{{cards}}
+</main>
+<footer>
+  <p>Git figures as of <time datetime="{{asOf}}">{{asOf}}</time>. Token figures are estimates of this page's own text.</p>
+  <p>Also available as <a href="/llms.txt">llms.txt</a>, or <code>curl -L psyclone.co.za</code>. No cookies, no trackers.</p>
+</footer>
+<section class="shell js" id="shell" aria-label="Shell">
+  <button type="button" id="shell-toggle" aria-expanded="false" aria-controls="shell-body"><span aria-hidden="true">&gt;_</span> shell</button>
+  <div id="shell-body" hidden>
+    <div id="shell-out" role="log" tabindex="0" aria-label="Shell output"></div>
+    <form id="shell-form">
+      <label for="shell-in">guest@psyclone:~$</label>
+      <input id="shell-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200">
+    </form>
+  </div>
+</section>
+<div id="live" class="sr" role="status"></div>
+</body>
+</html>

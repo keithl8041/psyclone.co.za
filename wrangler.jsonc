@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "psyclone-portal",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // Cloudflare makes the DNS records and certificates for these itself.
+  "routes": [
+    { "pattern": "www.psyclone.co.za", "custom_domain": true },
+    { "pattern": "psyclone.co.za", "custom_domain": true }
+  ],
+  // Without this, local requests look like they came from the live domain and get redirected.
+  "dev": { "host": "localhost" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}
