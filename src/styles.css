@@ -39,7 +39,7 @@ html:not(.has-js) .js { display: none; }
   position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: .5rem 1rem;
   padding: .5rem clamp(1rem, 4vw, 2.5rem); background: var(--bg); border-bottom: 1px solid var(--line); font-size: .8rem;
 }
-.bar-name { color: var(--accent); font-weight: 700; }
+.bar-name { display: flex; flex: none; }
 .meter { flex: 1; height: .5rem; min-width: 3rem; border: 1px solid var(--line); }
 .meter i { display: block; height: 100%; width: 0; background: var(--accent); }
 .meter-text { color: var(--dim); white-space: nowrap; }

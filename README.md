@@ -23,6 +23,10 @@ Edit `src/projects.json` and add a 960x504 WebP to `public/img/`. The page, shel
 - Short version: `https://www.psyclone.co.za/?view=compact`
 - Plain text: `https://www.psyclone.co.za/llms.txt`, or `curl -L psyclone.co.za`
 
+## The "by psyclone" badge
+
+The sites listed here link back with `by-psyclone.svg`, a one-line version of the header cyclone. The top bar uses the same badge without the "by". `scripts/mark.mjs` draws both, plus still versions for people who prefer reduced motion. Each site serves its own copy, so after a change copy `public/by-psyclone*.svg` to each of them.
+
 ## Domain
 
 `wrangler.jsonc` claims `www.psyclone.co.za` and `psyclone.co.za`, and Cloudflare makes those web records. The domain also carries email: leave its MX and SPF records alone.

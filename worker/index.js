@@ -24,6 +24,8 @@ export default {
     const asset = await env.ASSETS.fetch(new Request(url, request));
     const response = new Response(asset.body, asset);
     for (const [k, v] of Object.entries(HEADERS)) response.headers.set(k, v);
+    // The badges carry their own styles, which the page policy would block.
+    if (url.pathname.endsWith('.svg')) response.headers.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
     if (url.pathname === '/' || terminal) response.headers.set('Vary', 'User-Agent');
     if (terminal) {
       response.headers.set('Content-Type', 'text/plain; charset=utf-8');
