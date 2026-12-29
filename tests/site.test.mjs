@@ -103,3 +103,27 @@ test('worker redirects, headers and terminal version', async () => {
   assert.match(term.headers.get('Content-Type'), /text\/plain/);
   assert.equal(await (await get('https://www.psyclone.co.za/llms.txt', 'curl/8.0')).text(), '/llms.txt');
 });
+
+test('the cyclone reuses a small set of font sizes', async () => {
+  const fonts = new Set();
+  const frames = [];
+  const ctx = { setTransform() {}, clearRect() {}, fillText() {}, set font(f) { fonts.add(f); } };
+  const stubs = {
+    document: { documentElement: {} },
+    getComputedStyle: () => ({ getPropertyValue: () => '#fff' }),
+    ResizeObserver: class { observe() {} disconnect() {} },
+    requestAnimationFrame: (f) => frames.push(f),
+    cancelAnimationFrame() {},
+    devicePixelRatio: 1,
+  };
+  Object.assign(globalThis, stubs);
+  try {
+    const { cyclone } = await import('../src/cyclone.js');
+    cyclone({ clientWidth: 1400, clientHeight: 620, getContext: () => ctx }, ['pulse']);
+    const start = performance.now();
+    for (let i = 1; i <= 300; i++) frames.shift()(start + i * 16);
+    assert.ok(fonts.size > 1 && fonts.size < 40, `${fonts.size} font sizes`);
+  } finally {
+    for (const k of Object.keys(stubs)) delete globalThis[k];
+  }
+});

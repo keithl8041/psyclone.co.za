@@ -38,7 +38,8 @@ export function cyclone(canvas, words, { count = 420, still = false, full = fals
       const y = height * (0.95 - p.h * 0.8) + depth * radius * 0.2;
       ctx.globalAlpha = 0.25 + (depth + 1) * 0.36;
       ctx.fillStyle = colours[i % 3];
-      ctx.font = `${10 + p.h * 5 + depth * 3}px ui-monospace, Consolas, monospace`;
+      // Half-pixel steps: browsers cache every size they meet, and endless new ones slow the page to a crawl.
+      ctx.font = `${Math.round((10 + p.h * 5 + depth * 3) * 2) / 2}px ui-monospace, Consolas, monospace`;
       ctx.fillText(p.ch, cx + Math.cos(angle) * radius + sway, y);
     }
     ctx.globalAlpha = 1;
