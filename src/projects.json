@@ -120,17 +120,6 @@
       "git": { "first": "2026-08-04", "commits": 25, "claude": 17, "scope": "my commits" }
     },
     {
-      "id": "swim-sniper",
-      "name": "Swim Sniper",
-      "line": "A personal tool for getting a swim at Brockwell Lido.",
-      "text": "Watches for a free slot at peak time and books it.",
-      "ai": "Built with AI.",
-      "stack": ["C#", ".NET 8", "Playwright"],
-      "access": "private",
-      "source": "Private, personal tool",
-      "git": { "first": "2026-07-11", "commits": 19, "claude": 17 }
-    },
-    {
       "id": "dream-city",
       "name": "Dream City",
       "line": "A Windows screensaver: an endless flight over a city made of light.",
@@ -145,6 +134,17 @@
       "image": "dream-city.webp",
       "alt": "A night city drawn in points of light, with a river, bridges and glowing towers",
       "git": { "first": "2027-01-01", "commits": 1, "claude": 1 }
+    },
+    {
+      "id": "swim-sniper",
+      "name": "Swim Sniper",
+      "line": "A personal tool for getting a swim at Brockwell Lido.",
+      "text": "Watches for a free slot at peak time and books it.",
+      "ai": "Built with AI.",
+      "stack": ["C#", ".NET 8", "Playwright"],
+      "access": "private",
+      "source": "Private, personal tool",
+      "git": { "first": "2026-07-11", "commits": 19, "claude": 17 }
     },
     {
       "id": "shortbread",

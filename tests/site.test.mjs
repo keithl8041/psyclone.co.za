@@ -14,7 +14,7 @@ const everything = (await Promise.all(textFiles.map(read))).join('\n');
 
 test('shows exactly the ten projects, each with its own anchor', () => {
   assert.deepEqual(Object.keys(cards), ['back-to-the-t', 'directed-by-kids', 'turtlescript', 'holiday-camps',
-    'cactus-clans', 'ski-volume', 'pulse', 'swim-sniper', 'dream-city', 'shortbread']);
+    'cactus-clans', 'ski-volume', 'pulse', 'dream-city', 'swim-sniper', 'shortbread']);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   assert.doesNotMatch(html, /\{\{/);
