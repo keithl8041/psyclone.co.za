@@ -25,7 +25,7 @@ Edit `src/projects.json` and add a 960x504 WebP to `public/img/`. The page, shel
 
 ## The "by psyclone" badge
 
-The sites listed here link back with `by-psyclone.svg`, a one-line version of the header cyclone. The top bar uses the same badge without the "by". `scripts/mark.mjs` draws both, plus still versions for people who prefer reduced motion. Each site serves its own copy, so after a change copy `public/by-psyclone*.svg` to each of them.
+The sites listed here link back to the homepage (`https://www.psyclone.co.za/`, no `#project`) with `by-psyclone.svg`, a one-line version of the header cyclone. The top bar uses the same badge without the "by". `scripts/mark.mjs` draws both, plus still versions for people who prefer reduced motion. Each site serves its own copy, so after a change copy `public/by-psyclone*.svg` to each of them.
 
 ## Domain
 

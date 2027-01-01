@@ -21,7 +21,7 @@ const card = (p) => `
 <article class="card${p.image ? '' : ' no-image'}" id="${esc(p.id)}" data-tokens="${p.tokens}">
   <p class="load"><span aria-hidden="true">&gt; </span>load ${esc(p.id)}.md <span class="dim">~${p.tokens} tokens</span>
     <button type="button" class="copy js" data-id="${esc(p.id)}" aria-label="Copy link to ${esc(p.name)}"># copy link</button></p>
-  ${p.image ? `<div class="shot"><img src="/img/${esc(p.image)}" alt="${esc(p.alt)}" width="960" height="504" loading="lazy" decoding="async"></div>` : ''}
+  ${p.image ? `<div class="shot">${p.url ? `<a href="${esc(p.url)}">` : ''}<img src="/img/${esc(p.image)}" alt="${esc(p.alt)}" width="960" height="504" loading="lazy" decoding="async">${p.url ? '</a>' : ''}</div>` : ''}
   <div class="body">
     <h2><a href="#${esc(p.id)}">${esc(p.name)}</a></h2>
     <p class="line">${esc(p.line)}</p>

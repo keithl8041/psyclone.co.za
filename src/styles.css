@@ -65,6 +65,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem clamp(1rem, 4vw, 2.5rem
 .load { grid-column: 1 / -1; color: var(--accent); font-size: .875rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
 .copy { margin-left: auto; border-color: transparent; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.shot a { display: block; border-radius: 6px; }
+.shot a:hover img { border-color: var(--accent); }
 .no-image .body { grid-column: 1 / -1; max-width: 44rem; }
 h2 { font-size: 1.5rem; line-height: 1.25; }
 h2 a { color: inherit; text-decoration: none; }

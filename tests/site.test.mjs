@@ -53,6 +53,10 @@ test('every image exists', async () => {
   for (const p of data.projects) if (p.image) assert.ok(images.includes(p.image), p.image);
 });
 
+test('every screenshot links to its project', () => {
+  for (const p of data.projects) if (p.image) assert.ok(cards[p.id].includes(`<a href="${p.url}"><img src="/img/${p.image}"`), p.id);
+});
+
 const { run, complete } = createShell(data);
 test('shell commands', () => {
   const expected = {
