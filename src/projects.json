@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-28",
+  "asOf": "2027-01-01",
   "site": "https://www.psyclone.co.za",
   "person": {
     "name": "Keith Lawrence",
     "role": "AI context engineer",
     "linkedin": "https://www.linkedin.com/in/keithl8041/",
     "github": "https://github.com/keithl8041",
-    "intro": "I build things with AI, and give it the context to build them well. Nine projects are loaded below: games, tools for kids, a few apps, and one I can't show you."
+    "intro": "I build things with AI, and give it the context to build them well. Ten projects are loaded below: games, tools for kids, a few apps, a screensaver, and one I can't show you."
   },
   "projects": [
     {
@@ -23,7 +23,7 @@
       "repo": "https://github.com/keithl8041/squash-game",
       "image": "back-to-the-t.webp",
       "alt": "Two players on a glass squash court beside a busy club bar",
-      "git": { "first": "2026-12-19", "commits": 118, "claude": 115 }
+      "git": { "first": "2026-12-19", "commits": 125, "claude": 121 }
     },
     {
       "id": "directed-by-kids",
@@ -39,7 +39,7 @@
       "repo": "https://github.com/keithl8041/directedby-kids",
       "image": "directed-by-kids.webp",
       "alt": "The Directed by Kids start screen with a Make a new film button",
-      "git": { "first": "2026-12-16", "commits": 98, "claude": 98 }
+      "git": { "first": "2026-12-16", "commits": 105, "claude": 102 }
     },
     {
       "id": "turtlescript",
@@ -55,7 +55,7 @@
       "repo": "https://github.com/keithl8041/turtlelab",
       "image": "turtlescript.webp",
       "alt": "Turtlescript: learn to code by drawing with a friendly turtle",
-      "git": { "first": "2026-04-18", "commits": 83, "claude": 12 }
+      "git": { "first": "2026-04-18", "commits": 89, "claude": 17 }
     },
     {
       "id": "holiday-camps",
@@ -70,7 +70,7 @@
       "urlLabel": "Find a camp",
       "image": "holiday-camps.webp",
       "alt": "The Holiday Camps home page with its search form",
-      "git": { "first": "2026-04-23", "commits": 275, "claude": 265 }
+      "git": { "first": "2026-04-23", "commits": 322, "claude": 311 }
     },
     {
       "id": "cactus-clans",
@@ -86,7 +86,7 @@
       "repo": "https://github.com/keithl8041/cactus-clans",
       "image": "cactus-clans.webp",
       "alt": "The Cactus Clans home page and its cactus warrior logo",
-      "git": { "first": "2026-05-25", "commits": 217, "claude": 138 }
+      "git": { "first": "2026-05-25", "commits": 221, "claude": 141 }
     },
     {
       "id": "ski-volume",
@@ -131,9 +131,25 @@
       "git": { "first": "2026-07-11", "commits": 19, "claude": 17 }
     },
     {
+      "id": "dream-city",
+      "name": "Dream City",
+      "line": "A Windows screensaver: an endless flight over a city made of light.",
+      "text": "Everything is generated on the graphics card from a random seed, so no two runs are the same. Look out for a space elevator, rocket launches, hanging monorails and traffic that obeys its signals. Needs 64-bit Windows 10 or 11 and a DirectX 11 graphics card.",
+      "ai": "Built with AI.",
+      "stack": ["C++", "HLSL", "DirectX 11"],
+      "access": "public",
+      "source": "Source on GitHub, all rights reserved",
+      "url": "https://github.com/keithl8041/dream-city/releases/latest",
+      "urlLabel": "Download it",
+      "repo": "https://github.com/keithl8041/dream-city",
+      "image": "dream-city.webp",
+      "alt": "A night city drawn in points of light, with a river, bridges and glowing towers",
+      "git": { "first": "2027-01-01", "commits": 1, "claude": 1 }
+    },
+    {
       "id": "shortbread",
       "name": "Shortbread",
-      "line": "(As in, millionaire's.) A private crypto trading system.",
+      "line": "A private crypto trading system.",
       "text": "",
       "ai": "Built with AI.",
       "stack": [],

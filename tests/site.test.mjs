@@ -12,9 +12,9 @@ const cards = Object.fromEntries([...html.matchAll(/<article[^>]* id="([^"]+)".*
 const textFiles = (await readdir(dist)).filter((f) => /\.(html|txt|js|css|xml|svg)$/.test(f));
 const everything = (await Promise.all(textFiles.map(read))).join('\n');
 
-test('shows exactly the nine projects, each with its own anchor', () => {
+test('shows exactly the ten projects, each with its own anchor', () => {
   assert.deepEqual(Object.keys(cards), ['back-to-the-t', 'directed-by-kids', 'turtlescript', 'holiday-camps',
-    'cactus-clans', 'ski-volume', 'pulse', 'swim-sniper', 'shortbread']);
+    'cactus-clans', 'ski-volume', 'pulse', 'swim-sniper', 'dream-city', 'shortbread']);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
   assert.doesNotMatch(html, /\{\{/);
@@ -22,7 +22,7 @@ test('shows exactly the nine projects, each with its own anchor', () => {
 
 test('only links to public repos, and publishes no email address', () => {
   const repos = new Set([...everything.matchAll(/github\.com\/keithl8041\/([\w-]+)/g)].map((m) => m[1]));
-  assert.deepEqual([...repos].sort(), ['cactus-clans', 'directedby-kids', 'pulse', 'squash-game', 'turtlelab']);
+  assert.deepEqual([...repos].sort(), ['cactus-clans', 'directedby-kids', 'dream-city', 'pulse', 'squash-game', 'turtlelab']);
   assert.doesNotMatch(everything, /[\w.+-]+@[\w-]+\.[a-z]{2,}|mailto:/i);
 });
 
@@ -33,7 +33,7 @@ test('private tools have no outside links', () => {
 test('Shortbread says only what was approved', () => {
   const { tokens, ...entry } = data.projects.find((p) => p.id === 'shortbread');
   assert.deepEqual(entry, {
-    id: 'shortbread', name: 'Shortbread', line: "(As in, millionaire's.) A private crypto trading system.",
+    id: 'shortbread', name: 'Shortbread', line: "A private crypto trading system.",
     text: '', ai: 'Built with AI.', stack: [], access: 'private', source: 'Private', redacted: true,
   });
 });
@@ -45,7 +45,7 @@ test('claims open source only where the licence is open source', () => {
 
 test('structured data parses and names all projects', () => {
   const ld = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/s)[1]);
-  assert.equal(ld['@graph'][1].itemListElement.length, 9);
+  assert.equal(ld['@graph'][1].itemListElement.length, 10);
 });
 
 test('every image exists', async () => {
@@ -64,7 +64,7 @@ test('shell commands', () => {
     'cat pulse': /ashik-bekal/, 'cat turtlescript.md': /GPL-3\.0/, 'cat shortbread': /Permission denied/,
     'sudo cat shortbread': /This incident will be reported/, 'cat nope': /No such file/, cat: /which project/,
     'open shortbread': /Permission denied/, 'open swim-sniper': /private/, 'grep cloudflare': /back-to-the-t[\s\S]*cactus-clans/,
-    'grep zzz': /nothing matches/, 'git log': /^2026-12-19 {2}Back to the T/, 'git push': /not allowed/,
+    'grep zzz': /nothing matches/, 'git log': /^2027-01-01 {2}Dream City: 1 commit, /, 'git push': /not allowed/,
     whoami: /guest/, 'man keith': /context engineer/, 'man ls': /No manual/, 'rm -rf /': /refusing/, vim: /vim/, exit: /context/,
     'theme pink': /choose from/,
   };

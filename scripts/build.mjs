@@ -15,7 +15,7 @@ for (const p of projects) p.tokens = Math.ceil(prose(p).length / 4);
 const total = projects.reduce((n, p) => n + p.tokens, 0);
 
 const gitLine = (g) =>
-  `${g.commits} ${g.scope ?? 'commits'} since ${g.first}, ${g.claude} co-authored with Claude`;
+  `${g.commits} ${g.scope ?? (g.commits === 1 ? 'commit' : 'commits')} since ${g.first}, ${g.claude} co-authored with Claude`;
 
 const card = (p) => `
 <article class="card${p.image ? '' : ' no-image'}" id="${esc(p.id)}" data-tokens="${p.tokens}">

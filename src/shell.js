@@ -69,7 +69,7 @@ export function createShell(data) {
       if (args[0] !== 'log') return `git: '${args[0] ?? ''}' is not allowed here. Try: git log`;
       const dated = projects.filter((p) => p.git).sort((a, b) => b.git.first.localeCompare(a.git.first));
       return [
-        ...dated.map((p) => `${p.git.first}  ${p.name}: ${p.git.commits} ${p.git.scope ?? 'commits'}, ${p.git.claude} with Claude`),
+        ...dated.map((p) => `${p.git.first}  ${p.name}: ${p.git.commits} ${p.git.scope ?? (p.git.commits === 1 ? 'commit' : 'commits')}, ${p.git.claude} with Claude`),
         ...projects.filter((p) => !p.git).map((p) => `????-??-??  ${p.name}: [redacted]`),
         '', `Dates are first commits. Counts as of ${data.asOf}.`,
       ].join('\n');
